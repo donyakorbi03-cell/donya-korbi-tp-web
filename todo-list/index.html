@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ma To-Do List</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <h1>Ma To-Do List</h1>
+    <p>Organisez vos tâches — sauvegarde automatique dans le navigateur</p>
+  </header>
+
+  <main class="todo-container">
+    <!-- Formulaire d'ajout -->
+    <form id="todo-form" class="todo-form">
+      <input
+        type="text"
+        id="todo-input"
+        placeholder="Ajouter une nouvelle tâche..."
+        autocomplete="off"
+        required
+      >
+      <button type="submit" class="add-btn">Ajouter</button>
+    </form>
+
+    <!-- Filtres et compteur -->
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="Filtrer les tâches">
+        <button type="button" class="filter-btn active" data-filter="all">Toutes</button>
+        <button type="button" class="filter-btn" data-filter="active">En cours</button>
+        <button type="button" class="filter-btn" data-filter="completed">Terminées</button>
+      </div>
+      <span id="tasks-count" class="tasks-count">0 tâche</span>
+    </div>
+
+    <!-- Liste des tâches -->
+    <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
+
+    <!-- Message si liste vide -->
+    <p id="empty-message" class="empty-message">Aucune tâche pour le moment.</p>
+
+    <!-- Action de nettoyage -->
+    <div class="actions-bar">
+      <button type="button" id="clear-completed-btn" class="clear-btn">
+        Supprimer les tâches terminées
+      </button>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p><a href="../index.html">← Retour à l'accueil</a></p>
+  </footer>
+
+</body>
+</html>

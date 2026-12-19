@@ -1,0 +1,269 @@
+/* ===== 1. Variables et réinitialisation ===== */
+:root {
+  --bg-page: #f0f4f8;
+  --bg-card: #ffffff;
+  --couleur-primaire: #4f46e5;
+  --couleur-primaire-hover: #4338ca;
+  --couleur-texte: #1e293b;
+  --couleur-grise: #64748b;
+  --couleur-bordure: #cbd5e1;
+  --couleur-danger: #dc2626;
+  --couleur-succes: #16a34a;
+  --rayon: 12px;
+  --ombre: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--couleur-texte);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem;
+  line-height: 1.5;
+}
+
+/* ===== 2. En-tête ===== */
+.site-header {
+  text-align: center;
+  margin-bottom: 1.8rem;
+}
+
+.site-header h1 {
+  font-size: 2rem;
+  margin-bottom: 0.4rem;
+}
+
+.site-header p {
+  color: var(--couleur-grise);
+  font-size: 1rem;
+}
+
+/* ===== 3. Conteneur principal ===== */
+.todo-container {
+  width: 100%;
+  max-width: 580px;
+  background-color: var(--bg-card);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+/* ===== 4. Formulaire d'ajout ===== */
+.todo-form {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.todo-form input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 8px;
+  outline: none;
+  background-color: #f8fafc;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.todo-form input:focus {
+  border-color: var(--couleur-primaire);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+}
+
+.add-btn {
+  background-color: var(--couleur-primaire);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.75rem 1.3rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.add-btn:hover {
+  background-color: var(--couleur-primaire-hover);
+  transform: translateY(-1px);
+}
+
+/* ===== 5. Barre de filtres et compteur ===== */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.filters {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.filter-btn {
+  background-color: #f1f5f9;
+  color: var(--couleur-texte);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.filter-btn:hover {
+  background-color: #e2e8f0;
+}
+
+.filter-btn.active {
+  background-color: var(--couleur-primaire);
+  color: #ffffff;
+}
+
+.tasks-count {
+  font-size: 0.9rem;
+  color: var(--couleur-grise);
+  font-weight: 600;
+}
+
+/* ===== 6. Liste des tâches ===== */
+.todo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  transition: background-color 0.2s ease;
+}
+
+.todo-item.completed {
+  background-color: #f0fdf4;
+  border-color: #bbf7d0;
+}
+
+.todo-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.todo-checkbox {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--couleur-succes);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.todo-text {
+  font-size: 1rem;
+  word-break: break-word;
+  cursor: pointer;
+}
+
+.todo-item.completed .todo-text {
+  text-decoration: line-through;
+  color: var(--couleur-grise);
+}
+
+.delete-btn {
+  background: none;
+  border: none;
+  color: var(--couleur-danger);
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.delete-btn:hover {
+  background-color: #fee2e2;
+}
+
+.empty-message {
+  text-align: center;
+  color: var(--couleur-grise);
+  font-style: italic;
+  padding: 1rem 0;
+}
+
+/* ===== 7. Barre d'action ===== */
+.actions-bar {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 0.4rem;
+}
+
+.clear-btn {
+  background: none;
+  border: none;
+  color: var(--couleur-danger);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.clear-btn:hover {
+  text-decoration: underline;
+}
+
+/* ===== 8. Pied de page ===== */
+.site-footer {
+  margin-top: 1.5rem;
+  font-size: 0.95rem;
+}
+
+.site-footer a {
+  color: var(--couleur-primaire);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+/* ===== 9. Responsive ===== */
+@media (max-width: 480px) {
+  .todo-container {
+    padding: 1.4rem;
+  }
+
+  .todo-form {
+    flex-direction: column;
+  }
+
+  .site-header h1 {
+    font-size: 1.6rem;
+  }
+}
