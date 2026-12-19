@@ -1,0 +1,264 @@
+/* ===== 1. Variables et réinitialisation de base ===== */
+:root {
+  --couleur-primaire: #c0392b;   /* Rouge japonais */
+  --couleur-primaire-hover: #962d22;
+  --couleur-fond: #faf8f5;       /* Blanc cassé chaleureux */
+  --couleur-texte: #222222;
+  --couleur-sombre: #1b1b1b;
+  --couleur-grise: #555555;
+  --couleur-carte: #ffffff;
+  --rayon: 8px;
+  --ombre: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--couleur-fond);
+  color: var(--couleur-texte);
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ===== 2. En-tête et navigation (Flexbox) ===== */
+.site-header {
+  background-color: var(--couleur-sombre);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.navbar {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  color: #ffffff;
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 2px;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--couleur-primaire);
+}
+
+/* Bouton hamburger (caché sur grand écran) */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem;
+}
+
+.menu-toggle span {
+  width: 26px;
+  height: 3px;
+  background-color: #ffffff;
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* ===== 3. Section Accueil (Hero) ===== */
+.hero {
+  background: linear-gradient(rgba(27, 27, 27, 0.72), rgba(27, 27, 27, 0.72)),
+              url("../images/sushi.jpg") center / cover no-repeat;
+  color: #ffffff;
+  text-align: center;
+  padding: 6rem 1.5rem;
+}
+
+.hero-content {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.hero h1 {
+  font-size: 2.8rem;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  font-size: 1.15rem;
+  margin-bottom: 2rem;
+  color: #eaeaea;
+}
+
+.btn {
+  display: inline-block;
+  background-color: var(--couleur-primaire);
+  color: #ffffff;
+  padding: 0.85rem 1.8rem;
+  border: none;
+  border-radius: var(--rayon);
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+  background-color: var(--couleur-primaire-hover);
+  transform: translateY(-2px);
+}
+
+/* ===== 4. Sections générales ===== */
+.menu-section,
+.about-section,
+.reservation-section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+h2 {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  color: var(--couleur-sombre);
+}
+
+.section-intro {
+  text-align: center;
+  color: var(--couleur-grise);
+  margin-bottom: 2.5rem;
+}
+
+/* ===== 5. Carte des plats (CSS Grid + survol) ===== */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.8rem;
+}
+
+.plat-card {
+  background-color: var(--couleur-carte);
+  border-radius: var(--rayon);
+  overflow: hidden;
+  box-shadow: var(--ombre);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.plat-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.14);
+}
+
+.plat-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.plat-card:hover img {
+  transform: scale(1.05);
+}
+
+.plat-info {
+  padding: 1.2rem;
+}
+
+.plat-info h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.plat-info p {
+  font-size: 0.95rem;
+  color: var(--couleur-grise);
+  margin-bottom: 1rem;
+}
+
+.prix {
+  display: inline-block;
+  font-weight: 700;
+  color: var(--couleur-primaire);
+  font-size: 1.1rem;
+}
+
+/* ===== 6. Section À propos ===== */
+.about-section {
+  background-color: var(--couleur-carte);
+  max-width: 100%;
+  text-align: center;
+}
+
+.about-section p {
+  max-width: 750px;
+  margin: 1rem auto 0;
+  font-size: 1.05rem;
+  color: var(--couleur-grise);
+}
+
+/* ===== 7. Formulaire de réservation ===== */
+.reservation-form {
+  max-width: 520px;
+  margin: 2rem auto 0;
+  background-color: var(--couleur-carte);
+  padding: 2rem;
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+}
+
+.form-group {
+  margin-bottom: 1.2rem;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #cccccc;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--couleur-primaire);
+}
+
+.reservation-form .btn {
