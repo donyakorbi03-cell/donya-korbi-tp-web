@@ -1,0 +1,278 @@
+/* ===== 1. Variables et réinitialisation ===== */
+:root {
+  --bg-page: #f0f4f8;
+  --bg-card: #ffffff;
+  --couleur-primaire: #2563eb;
+  --couleur-primaire-hover: #1d4ed8;
+  --couleur-texte: #1e293b;
+  --couleur-grise: #64748b;
+  --couleur-gagne: #16a34a;
+  --couleur-perdu: #dc2626;
+  --couleur-egalite: #d97706;
+  --rayon: 12px;
+  --ombre: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--couleur-texte);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem;
+  line-height: 1.5;
+}
+
+/* ===== 2. En-tête ===== */
+.site-header {
+  text-align: center;
+  margin-bottom: 1.8rem;
+}
+
+.site-header h1 {
+  font-size: 2rem;
+  margin-bottom: 0.4rem;
+}
+
+.site-header p {
+  color: var(--couleur-grise);
+  font-size: 1rem;
+}
+
+/* ===== 3. Conteneur principal ===== */
+.game-container {
+  width: 100%;
+  max-width: 560px;
+  background-color: var(--bg-card);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.6rem;
+}
+
+/* ===== 4. Tableau des scores ===== */
+.scoreboard {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  background-color: #f8fafc;
+  padding: 1rem 2rem;
+  border-radius: var(--rayon);
+  width: 100%;
+  border: 1px solid #e2e8f0;
+}
+
+.score-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 90px;
+}
+
+.score-label {
+  font-size: 0.9rem;
+  color: var(--couleur-grise);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.score-value {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--couleur-primaire);
+}
+
+.score-separator {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--couleur-grise);
+}
+
+/* ===== 5. Boutons de choix (Flexbox + animations) ===== */
+.choices {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.choice-btn {
+  flex: 1;
+  min-width: 110px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 1.2rem 1rem;
+  background-color: #f8fafc;
+  border: 2px solid #cbd5e1;
+  border-radius: var(--rayon);
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--couleur-texte);
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.choice-btn:hover:not(:disabled) {
+  transform: translateY(-4px);
+  border-color: var(--couleur-primaire);
+  background-color: #eff6ff;
+}
+
+.choice-btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.choice-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.emoji {
+  font-size: 2.2rem;
+}
+
+/* ===== 6. Zone de résultat ===== */
+.result-area {
+  text-align: center;
+  min-height: 60px;
+}
+
+.round-details {
+  color: var(--couleur-grise);
+  margin-bottom: 0.3rem;
+}
+
+.round-result {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.round-result.gagne {
+  color: var(--couleur-gagne);
+  animation: pop 0.3s ease;
+}
+
+.round-result.perdu {
+  color: var(--couleur-perdu);
+  animation: pop 0.3s ease;
+}
+
+.round-result.egalite {
+  color: var(--couleur-egalite);
+  animation: pop 0.3s ease;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.9); opacity: 0.6; }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ===== 7. Bouton Réinitialiser ===== */
+.reset-btn {
+  background-color: var(--couleur-primaire);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.75rem 1.6rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.reset-btn:hover {
+  background-color: var(--couleur-primaire-hover);
+  transform: translateY(-2px);
+}
+
+/* ===== 8. Historique des manches ===== */
+.history-section {
+  width: 100%;
+  border-top: 1px solid #e2e8f0;
+  padding-top: 1.2rem;
+}
+
+.history-section h2 {
+  font-size: 1.05rem;
+  margin-bottom: 0.75rem;
+  text-align: center;
+  color: var(--couleur-texte);
+}
+
+.history-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-height: 180px;
+  overflow-y: auto;
+  font-size: 0.9rem;
+}
+
+.history-list li {
+  background-color: #f8fafc;
+  padding: 0.5rem 0.8rem;
+  border-radius: 6px;
+  border-left: 4px solid var(--couleur-grise);
+}
+
+.history-list li.gagne {
+  border-left-color: var(--couleur-gagne);
+}
+
+.history-list li.perdu {
+  border-left-color: var(--couleur-perdu);
+}
+
+.history-list li.egalite {
+  border-left-color: var(--couleur-egalite);
+}
+
+/* ===== 9. Pied de page ===== */
+.site-footer {
+  margin-top: 1.5rem;
+  font-size: 0.95rem;
+}
+
+.site-footer a {
+  color: var(--couleur-primaire);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+/* ===== 10. Responsive (petits écrans) ===== */
+@media (max-width: 480px) {
+  .game-container {
+    padding: 1.4rem;
+  }
+
+  .choice-btn {
+    min-width: 90px;
+    padding: 0.9rem 0.5rem;
+  }
+
+  .site-header h1 {
+    font-size: 1.6rem;
+  }
+}
