@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV — Donya Korbi</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+  <!-- Barre de navigation avec liens d'ancrage -->
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Navigation principale">
+      <a href="#presentation" class="logo">Donya<span>.</span></a>
+
+      <ul id="nav-links" class="nav-links">
+        <li><a href="#presentation">Présentation</a></li>
+        <li><a href="#formation">Formation</a></li>
+        <li><a href="#experiences">Expériences</a></li>
+        <li><a href="#competences">Compétences</a></li>
+        <li><a href="#projets">Projets</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Basculer entre mode clair et sombre" title="Changer de thème">🌙</button>
+        <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. En-tête avec photo et présentation -->
+    <section id="presentation" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-photo-wrap">
+          <img
+            src="images/photo.jpg"
+            alt="Photo de profil de Donya Korbi"
+            class="hero-photo"
+          >
+        </div>
+        <div class="hero-content">
+          <p class="hero-badge">Étudiante en business intelligence</p>
+          <h1>Donya <span class="highlight">Korbi</span></h1>
+          <p class="hero-subtitle">
+            Passionnée par la création d'interfaces web claires, créatives et responsives, je maîtrise les bases de HTML5, CSS3 et JavaScript et je développe des applications pratiques au fil de mes projets académiques.
+          </p>
+          <div class="hero-actions">
+            <a href="#projets" class="btn btn-primary">Voir mes projets</a>
+            <a href="#contact" class="btn btn-secondary">Me contacter</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Formation -->
+    <section id="formation" class="section">
+      <div class="container">
+        <h2 class="section-title">Formation</h2>
+        <div class="timeline">
+          <article class="timeline-card">
+            <span class="timeline-date">2025 – 2026</span>
+            <h3>business intelligence (BI)</h3>
+            <p class="timeline-place">ESEN — Manouba, Tunisie</p>
+            <p>Modules principaux : développement web (HTML5, CSS3, JavaScript), algorithmique, bases de données et outils collaboratifs.</p>
+          </article>
+
+          <article class="timeline-card">
+            <span class="timeline-date">2024 – 2025</span>
+            <h3>Baccalauréat </h3>
+            <p class="timeline-place">Lycee le Bardo— Tunisie</p>
+            <p>Mention bien en science thechnique.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Expériences / Stages -->
+    <section id="experiences" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Expériences &amp; Stages</h2>
+        <div class="timeline">
+          <article class="timeline-card">
+            <span class="timeline-date">Été 2026</span>
+            <h3>Stage — Assistante</h3>
+            <p class="timeline-place">Lloyd Assurances — Tunisie</p>
+            <ul class="card-list">
+              <li>Assistance administrative et suivi quotidien des dossiers.</li>
+              <li>Accueil et orientation des clients ainsi que gestion des demandes courantes.</li>
+              <li>Saisie, classement et mise à jour des documents internes.</li>
+            </ul>
+          </article>
+
+          <article class="timeline-card">
+            <span class="timeline-date">2025 – 2026</span>
+            <h3>Projets pratiques universitaires (TP Web)</h3>
+            <p class="timeline-place">Travail individuel — GitHub Pages</p>
+            <ul class="card-list">
+              <li>Conception et déploiement de 5 mini-sites complets en ligne.</li>
+              <li>Respect de l'accessibilité, de la sémantique HTML et de la validation des formulaires.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Compétences (barres animées en JavaScript) -->
+    <section id="competences" class="section">
+      <div class="container">
+        <h2 class="section-title">Compétences</h2>
+        <div class="skills-grid">
+          <div class="skill-card">
+            <div class="skill-header">
+              <span>HTML5 &amp; Accessibilité</span>
+              <span class="skill-percent">90%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-fill" data-level="90"></div>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-header">
+              <span>CSS3 (Flexbox, Grid, Responsive)</span>
+              <span class="skill-percent">85%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-fill" data-level="85"></div>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-header">
+              <span>JavaScript (DOM, Événements, localStorage)</span>
+              <span class="skill-percent">75%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-fill" data-level="75"></div>
+            </div>
+          </div>
+
+          <div class="skill-card">
+            <div class="skill-header">
+              <span>Git &amp; GitHub Pages</span>
+              <span class="skill-percent">80%</span>
+            </div>
+            <div class="skill-bar">
+              <div class="skill-fill" data-level="80"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Projets -->
+    <section id="projets" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title">Projets réalisés</h2>
+        <div class="projects-grid">
+          <article class="project-card">
+            <span class="project-tag">HTML / CSS</span>
+            <h3>Oishi — Site de restaurant</h3>
+            <p>Site vitrine de restaurant japonais avec menu structuré et mise en page soignée.</p>
+            <a href="../restaurant/index.html" class="project-link">Ouvrir le projet →</a>
+          </article>
+
+          <article class="project-card">
+            <span class="project-tag">HTML / CSS / JS</span>
+            <h3>Application To-Do List</h3>
+            <p>Gestionnaire de tâches avec ajout, validation, filtres, compteur et sauvegarde locale.</p>
+            <a href="../todo-list/index.html" class="project-link">Ouvrir le projet →</a>
+          </article>
+
+          <article class="project-card">
+            <span class="project-tag">HTML / CSS / JS</span>
+            <h3>Convertisseur d'unités</h3>
+            <p>Conversion instantanée de longueur, masse et température avec historique.</p>
+            <a href="../convertisseur/index.html" class="project-link">Ouvrir le projet →</a>
+          </article>
+
+          <article class="project-card">
+            <span class="project-tag">HTML / CSS / JS</span>
+            <h3>Jeu Pierre-Feuille-Ciseaux</h3>
+            <p>Jeu interactif contre l'ordinateur en 5 points avec score, animations et historique.</p>
+            <a href="../pierre-feuille-ciseaux/index.html" class="project-link">Ouvrir le projet →</a>
+          </article>
+
+          <article class="project-card">
+            <span class="project-tag">HTML / CSS / JS</span>
+            <h3>Yalla Tunis — Guide touristique</h3>
+            <p>Site web conçu pour guider les touristes à la découverte de Tunis : lieux incontournables, activités et conseils pratiques.</p>
+            <a href="https://donyakorbi03-cell.github.io/mon.projet/" class="project-link">Voir le projet →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Contact avec formulaire validé côté client -->
+    <section id="contact" class="section">
+      <div class="container">
+        <h2 class="section-title">Contact</h2>
+        <div class="contact-layout">
+          <div class="contact-info">
+            <h3>Restons en contact</h3>
+            <p>N'hésitez pas à m'écrire pour un stage, une collaboration ou une question sur mes projets.</p>
+            <ul>
+              <li><strong>Localisation :</strong> Manouba, Tunisie</li>
+              <li><strong>Email :</strong> donya.korbi@esen.tn</li>
+              <li><strong>GitHub :</strong> <a href="https://github.com/donyakorbi03-cell" target="_blank" rel="noopener">donyakorbi03-cell</a></li>
+            </ul>
+          </div>
+
+          <form id="contact-form" class="contact-form" novalidate>
+            <div class="field-group">
+              <label for="name">Nom complet</label>
+              <input type="text" id="name" name="name" placeholder="Votre nom">
+              <small class="error-msg" id="error-name"></small>
+            </div>
+
+            <div class="field-group">
+              <label for="email">Adresse email</label>
+              <input type="email" id="email" name="email" placeholder="votre@email.com">
+              <small class="error-msg" id="error-email"></small>
+            </div>
+
+            <div class="field-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="4" placeholder="Votre message (10 caractères minimum)..."></textarea>
+              <small class="error-msg" id="error-message"></small>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Envoyer le message</button>
+            <p id="form-feedback" class="form-feedback" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <p>© <span id="year"></span> Donya Korbi — CV Web</p>
+      <a href="../index.html">← Retour à l'accueil du dépôt</a>
+    </div>
+  </footer>
+
+  <!-- Bouton retour en haut -->
+  <button type="button" id="back-to-top" class="back-to-top" aria-label="Retour en haut" title="Retour en haut">↑</button>
+
+</body>
+</html>
