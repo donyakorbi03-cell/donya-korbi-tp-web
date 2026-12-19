@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Convertisseur d'unités</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <h1>Convertisseur d'unités</h1>
+    <p>Longueur, masse et température — conversion instantanée</p>
+  </header>
+
+  <main class="converter-container">
+    <!-- Sélection de la catégorie -->
+    <div class="field-group">
+      <label for="category">Catégorie</label>
+      <select id="category">
+        <option value="longueur">Longueur</option>
+        <option value="masse">Masse</option>
+        <option value="temperature">Température</option>
+      </select>
+    </div>
+
+    <!-- Valeur à convertir -->
+    <div class="field-group">
+      <label for="input-value">Valeur à convertir</label>
+      <input type="number" id="input-value" placeholder="Ex : 100" step="any" value="1">
+    </div>
+
+    <!-- Choix des unités + bouton inverser -->
+    <div class="units-row">
+      <div class="field-group">
+        <label for="from-unit">De</label>
+        <select id="from-unit"></select>
+      </div>
+
+      <button type="button" id="swap-btn" class="swap-btn" title="Inverser les unités" aria-label="Inverser les unités">⇄</button>
+
+      <div class="field-group">
+        <label for="to-unit">Vers</label>
+        <select id="to-unit"></select>
+      </div>
+    </div>
+
+    <!-- Bouton convertir -->
+    <button type="button" id="convert-btn" class="convert-btn">Convertir</button>
+
+    <!-- Résultat -->
+    <section class="result-box" aria-live="polite">
+      <p class="result-label">Résultat</p>
+      <p id="result-output" class="result-output">—</p>
+    </section>
+
+    <!-- Bonus : Historique des conversions -->
+    <section class="history-section" aria-label="Historique des conversions">
+      <div class="history-header">
+        <h2>Historique</h2>
+        <button type="button" id="clear-history-btn" class="clear-btn">Effacer</button>
+      </div>
+      <ul id="history-list" class="history-list"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><a href="../index.html">← Retour à l'accueil</a></p>
+  </footer>
+
+</body>
+</html>

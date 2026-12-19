@@ -1,0 +1,245 @@
+/* ===== 1. Variables et réinitialisation ===== */
+:root {
+  --bg-page: #f0f4f8;
+  --bg-card: #ffffff;
+  --couleur-primaire: #0f766e;
+  --couleur-primaire-hover: #0d9488;
+  --couleur-texte: #1e293b;
+  --couleur-grise: #64748b;
+  --couleur-bordure: #cbd5e1;
+  --rayon: 12px;
+  --ombre: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--couleur-texte);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem;
+  line-height: 1.5;
+}
+
+/* ===== 2. En-tête ===== */
+.site-header {
+  text-align: center;
+  margin-bottom: 1.8rem;
+}
+
+.site-header h1 {
+  font-size: 2rem;
+  margin-bottom: 0.4rem;
+}
+
+.site-header p {
+  color: var(--couleur-grise);
+  font-size: 1rem;
+}
+
+/* ===== 3. Conteneur principal ===== */
+.converter-container {
+  width: 100%;
+  max-width: 540px;
+  background-color: var(--bg-card);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+/* ===== 4. Champs de formulaire ===== */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  width: 100%;
+}
+
+.field-group label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--couleur-texte);
+}
+
+.field-group input,
+.field-group select {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  font-size: 1rem;
+  color: var(--couleur-texte);
+  background-color: #f8fafc;
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field-group input:focus,
+.field-group select:focus {
+  border-color: var(--couleur-primaire);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+}
+
+/* ===== 5. Ligne des unités + bouton Inverser ===== */
+.units-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.swap-btn {
+  background-color: #f1f5f9;
+  color: var(--couleur-texte);
+  border: 1px solid var(--couleur-bordure);
+  border-radius: 8px;
+  padding: 0.65rem 0.9rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  height: 44px;
+}
+
+.swap-btn:hover {
+  background-color: #e2e8f0;
+  transform: rotate(180deg);
+}
+
+/* ===== 6. Bouton Convertir ===== */
+.convert-btn {
+  background-color: var(--couleur-primaire);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.85rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.convert-btn:hover {
+  background-color: var(--couleur-primaire-hover);
+  transform: translateY(-2px);
+}
+
+/* ===== 7. Zone de résultat ===== */
+.result-box {
+  background-color: #f0fdfa;
+  border: 1px solid #99f6e4;
+  border-radius: var(--rayon);
+  padding: 1.2rem;
+  text-align: center;
+}
+
+.result-label {
+  font-size: 0.85rem;
+  color: var(--couleur-grise);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.result-output {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--couleur-primaire);
+  word-break: break-word;
+}
+
+/* ===== 8. Historique ===== */
+.history-section {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 1rem;
+}
+
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.7rem;
+}
+
+.history-header h2 {
+  font-size: 1rem;
+  color: var(--couleur-texte);
+}
+
+.clear-btn {
+  background: none;
+  border: none;
+  color: #dc2626;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.clear-btn:hover {
+  text-decoration: underline;
+}
+
+.history-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-height: 160px;
+  overflow-y: auto;
+  font-size: 0.9rem;
+}
+
+.history-list li {
+  background-color: #f8fafc;
+  padding: 0.5rem 0.8rem;
+  border-radius: 6px;
+  border-left: 4px solid var(--couleur-primaire);
+}
+
+/* ===== 9. Pied de page ===== */
+.site-footer {
+  margin-top: 1.5rem;
+  font-size: 0.95rem;
+}
+
+.site-footer a {
+  color: var(--couleur-primaire);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+/* ===== 10. Responsive ===== */
+@media (max-width: 480px) {
+  .converter-container {
+    padding: 1.4rem;
+  }
+
+  .units-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .swap-btn {
+    align-self: center;
+    width: 100%;
+  }
+
+  .site-header h1 {
+    font-size: 1.6rem;
+  }
+}
