@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pierre - Feuille - Ciseaux</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <h1>Pierre - Feuille - Ciseaux</h1>
+    <p>Premier arrivé à 5 points remporte la partie !</p>
+  </header>
+
+  <main class="game-container">
+    <!-- Tableau des scores -->
+    <section class="scoreboard" aria-label="Tableau des scores">
+      <div class="score-box">
+        <span class="score-label">Vous</span>
+        <span id="player-score" class="score-value">0</span>
+      </div>
+      <div class="score-separator">:</div>
+      <div class="score-box">
+        <span class="score-label">Ordinateur</span>
+        <span id="computer-score" class="score-value">0</span>
+      </div>
+    </section>
+
+    <!-- Zone des choix du joueur -->
+    <section class="choices" aria-label="Choisir une action">
+      <button type="button" class="choice-btn" data-choice="pierre" aria-label="Choisir Pierre">
+        <span class="emoji" aria-hidden="true">✊</span>
+        <span>Pierre</span>
+      </button>
+      <button type="button" class="choice-btn" data-choice="feuille" aria-label="Choisir Feuille">
+        <span class="emoji" aria-hidden="true">✋</span>
+        <span>Feuille</span>
+      </button>
+      <button type="button" class="choice-btn" data-choice="ciseaux" aria-label="Choisir Ciseaux">
+        <span class="emoji" aria-hidden="true">✌️</span>
+        <span>Ciseaux</span>
+      </button>
+    </section>
+
+    <!-- Résultat de la manche -->
+    <section class="result-area" aria-live="polite">
+      <p id="round-details" class="round-details">Faites votre choix pour commencer !</p>
+      <p id="round-result" class="round-result"></p>
+    </section>
+
+    <!-- Bouton de réinitialisation -->
+    <button type="button" id="reset-btn" class="reset-btn">Rejouer / Réinitialiser</button>
+
+    <!-- Bonus : Historique des manches -->
+    <section class="history-section" aria-label="Historique des manches">
+      <h2>Historique des manches</h2>
+      <ul id="history-list" class="history-list"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><a href="../index.html">← Retour à l'accueil</a></p>
+  </footer>
+
+</body>
+</html>
